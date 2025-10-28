@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QuickMenu</title>
+    <meta name="description" content="QuickMenu - Menú rápido con búsqueda y categorías" />
+  <link rel="stylesheet" href="src/styles.css" />
+  <link rel="icon" href="assets/logo.svg" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-bar">
+        <div class="brand">
+          <img src="assets/logo.svg" alt="QuickMenu" class="logo" />
+          <span class="brand-name">QuickMenu</span>
+        </div>
+        <div class="header-actions">
+          <form id="search-form" class="search" autocomplete="off">
+            <input id="search-input" type="search" placeholder="Buscar restaurantes..." aria-label="Buscar" />
+          </form>
+          <label class="sort">
+            <span class="sr-only">Ordenar</span>
+            <select id="sort-select" aria-label="Ordenar">
+              <option value="relevancia">Relevancia</option>
+              <option value="precio-asc">Precio: menor a mayor</option>
+              <option value="precio-desc">Precio: mayor a menor</option>
+              <option value="nombre-asc">Nombre A-Z</option>
+              <option value="nombre-desc">Nombre Z-A</option>
+            </select>
+          </label>
+          <span id="session-area" class="session-area"></span>
+          <button id="cart-button" class="icon-btn" aria-label="Abrir carrito" aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 7h12l-1.2 6a2 2 0 0 1-2 1.6H9.3a2 2 0 0 1-2-1.5L6 4H3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="10" cy="20" r="1" fill="currentColor"/>
+              <circle cx="17" cy="20" r="1" fill="currentColor"/>
+            </svg>
+            <span id="cart-count" class="cart-count" aria-live="polite">0</span>
+          </button>
+        </div>
+      </div>
+      <nav id="categories" class="categories container" aria-label="Categorías"></nav>
+    </header>
+
+    <main class="container">
+      <section class="hero-section">
+        <h1 class="hero-title">Descubre los mejores restaurantes</h1>
+        <p class="hero-subtitle">Explora menús, compara precios y haz tu pedido en minutos</p>
+      </section>
+
+      <section aria-live="polite" aria-busy="false">
+        <div id="results-count" class="results-count"></div>
+        <div id="menu-grid" class="restaurants-grid"></div>
+      </section>
+    </main>
+
+    <template id="card-template">
+      <article class="restaurant-card">
+        <div class="restaurant-card-image">
+          <img class="card-img" alt="" loading="lazy" />
+          <div class="restaurant-badge">
+            <span class="badge-cuisine"></span>
+          </div>
+        </div>
+        <div class="restaurant-card-body">
+          <h3 class="restaurant-title"></h3>
+          <p class="restaurant-location"></p>
+          <div class="restaurant-footer">
+            <span class="restaurant-rating">⭐ 4.5</span>
+            <button class="btn-view-menu">Ver menú →</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <!-- Drawer Carrito -->
+    <aside id="cart-drawer" class="drawer" aria-hidden="true" aria-label="Carrito">
+      <div class="drawer-header">
+        <h2>Tu pedido</h2>
+        <button id="cart-close" class="icon-btn" aria-label="Cerrar carrito">×</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="cart-total">Total: <strong id="cart-total">€0,00</strong></div>
+        <div class="cart-actions">
+          <button id="cart-clear" class="btn btn-ghost" type="button">Vaciar</button>
+          <button id="cart-checkout" class="btn btn-primary" type="button">Confirmar</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Overlay para drawer/modal -->
+    <div id="overlay" class="overlay" hidden></div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <small>© <span id="year"></span> QuickMenu</small>
+      </div>
+    </footer>
+
+    <script type="module" src="src/session.js"></script>
+    <script src="src/app.js" defer></script>
+  </body>
+</html>

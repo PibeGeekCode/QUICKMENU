@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Restaurante — QuickMenu</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-bar">
+        <a href="index.html" class="brand">
+          <img src="assets/logo.svg" alt="QuickMenu" class="logo" />
+          <span class="brand-name">QuickMenu</span>
+        </a>
+        <div class="header-actions">
+          <span id="session-area" class="session-area"></span>
+          <button id="cart-button" class="icon-btn" aria-label="Abrir carrito" aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 7h12l-1.2 6a2 2 0 0 1-2 1.6H9.3a2 2 0 0 1-2-1.5L6 4H3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="10" cy="20" r="1" fill="currentColor"/>
+              <circle cx="17" cy="20" r="1" fill="currentColor"/>
+            </svg>
+            <span id="cart-count" class="cart-count" aria-live="polite">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" style="padding: 1rem 0 3rem;">
+      <!-- Perfil del restaurante -->
+      <section id="restaurant-profile" class="restaurant-profile">
+        <img id="restaurant-banner" class="restaurant-banner" alt="" />
+        <div class="restaurant-info">
+          <h1 id="restaurant-name"></h1>
+          <p id="restaurant-meta" class="muted"></p>
+          <p id="restaurant-description"></p>
+        </div>
+      </section>
+
+      <!-- Menú de platos -->
+      <section style="margin-top: 2rem;">
+        <h2>Menú</h2>
+        <div id="menu-grid" class="menu-grid"></div>
+      </section>
+    </main>
+
+    <template id="dish-card-template">
+      <article class="card">
+        <img class="card-img" alt="" loading="lazy" />
+        <div class="card-body">
+          <header class="card-header">
+            <h3 class="card-title"></h3>
+            <span class="price"></span>
+          </header>
+          <p class="card-desc"></p>
+          <div class="card-meta">
+            <span class="badge"></span>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-add" type="button">Añadir al carrito</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <!-- Drawer Carrito -->
+    <aside id="cart-drawer" class="drawer" aria-hidden="true" aria-label="Carrito">
+      <div class="drawer-header">
+        <h2>Tu pedido</h2>
+        <button id="cart-close" class="icon-btn" aria-label="Cerrar carrito">×</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="cart-total">Total: <strong id="cart-total">€0,00</strong></div>
+        <div class="cart-actions">
+          <button id="cart-clear" class="btn btn-ghost" type="button">Vaciar</button>
+          <button id="cart-checkout" class="btn btn-primary" type="button">Confirmar</button>
+        </div>
+      </div>
+    </aside>
+
+    <div id="overlay" class="overlay" hidden></div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <small>© <span id="year"></span> QuickMenu</small>
+      </div>
+    </footer>
+
+    <script type="module" src="src/session.js"></script>
+    <script type="module" src="src/restaurant.js"></script>
+  </body>
+</html>
